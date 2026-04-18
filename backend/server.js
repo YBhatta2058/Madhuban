@@ -16,7 +16,7 @@ connectDB();
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:5174',
+  origin: process.env.FRONTEND_URL || 'https://madhubannatural.com',
   credentials: true,
 }));
 app.use(express.json({ limit: '10mb' }));
