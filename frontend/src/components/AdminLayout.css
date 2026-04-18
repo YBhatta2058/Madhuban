@@ -1,0 +1,128 @@
+.admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin__sidebar {
+  width: 250px;
+  background: var(--green-900);
+  color: white;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.admin__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+.admin__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--green-400);
+}
+
+.admin__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.admin__label {
+  font-size: 0.7rem;
+  color: var(--green-300);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.admin__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 0.75rem;
+  flex: 1;
+}
+
+.admin__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all var(--transition-fast);
+}
+
+.admin__nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.admin__nav-link--active {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.admin__sidebar-footer {
+  padding: 0 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.admin__main {
+  flex: 1;
+  margin-left: 250px;
+  background: var(--cream);
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .admin__sidebar {
+    width: 60px;
+    padding: 1rem 0;
+  }
+
+  .admin__brand {
+    padding: 0 0.5rem 1rem;
+    justify-content: center;
+  }
+
+  .admin__brand div {
+    display: none;
+  }
+
+  .admin__logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin__nav-link {
+    justify-content: center;
+    padding: 0.65rem;
+    font-size: 0;
+  }
+
+  .admin__nav-link svg {
+    margin: 0;
+  }
+
+  .admin__main {
+    margin-left: 60px;
+  }
+}
