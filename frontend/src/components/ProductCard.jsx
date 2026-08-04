@@ -46,9 +46,9 @@ function ProductCard({ product, onAddToCart }) {
 
         <div className="product-card__footer">
           <div className="product-card__price-group">
-            <span className="product-card__price">&#8377;{product.price}</span>
+            <span className="product-card__price">Rs. {product.price}</span>
             {product.originalPrice && (
-              <span className="product-card__original-price">&#8377;{product.originalPrice}</span>
+              <span className="product-card__original-price">Rs. {product.originalPrice}</span>
             )}
           </div>
           <button

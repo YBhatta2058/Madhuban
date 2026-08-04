@@ -116,6 +116,19 @@
   gap: 0.5rem;
 }
 
+.products-categories__list--brands {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-light);
+}
+
+.products-categories__brand-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
 .products-categories__btn {
   display: inline-flex;
   align-items: center;

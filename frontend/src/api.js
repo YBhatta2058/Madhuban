@@ -27,6 +27,21 @@ export const getProduct = (id) => request(`/products/${id}`);
 
 export const getCategories = () => request('/products/categories');
 
+// Brands in use on the storefront (name + logo), for the product filter
+export const getBrands = () => request('/products/brands');
+
+// Brand management (admin)
+export const getAllBrands = () => request('/brands');
+
+export const createBrand = (data) =>
+  request('/brands', { method: 'POST', body: JSON.stringify(data) });
+
+export const updateBrand = (id, data) =>
+  request(`/brands/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+
+export const deleteBrand = (id) =>
+  request(`/brands/${id}`, { method: 'DELETE' });
+
 export const createProduct = (data) =>
   request('/products', { method: 'POST', body: JSON.stringify(data) });
 
@@ -51,10 +66,11 @@ export const updateOrderStatus = (id, status) =>
   request(`/orders/${id}/status`, { method: 'PUT', body: JSON.stringify({ status }) });
 
 // Upload
-export const uploadImage = async (file) => {
+export const uploadImage = async (file, folder) => {
   const formData = new FormData();
   formData.append('image', file);
-  const res = await fetch(`${API_BASE}/upload`, { method: 'POST', body: formData });
+  const query = folder ? `?folder=${folder}` : '';
+  const res = await fetch(`${API_BASE}/upload${query}`, { method: 'POST', body: formData });
   const data = await res.json();
   if (!res.ok) throw new Error(data.message || 'Upload failed');
   return data;

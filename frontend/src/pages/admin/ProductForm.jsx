@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Upload, X, Save } from 'lucide-react';
-import { getProduct, createProduct, updateProduct, uploadImage } from '../../api';
+import { getProduct, createProduct, updateProduct, uploadImage, getAllBrands } from '../../api';
 import './Admin.css';
 
 const CATEGORIES = [
@@ -44,11 +44,13 @@ function ProductForm() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
+  const [brands, setBrands] = useState([]);
 
   useEffect(() => {
     if (isEdit) {
       loadProduct();
     }
+    getAllBrands().then(setBrands).catch(() => {});
   }, [id]);
 
   const loadProduct = async () => {
@@ -180,7 +182,22 @@ function ProductForm() {
             <div className="form-row">
               <div className="form-field">
                 <label>Brand</label>
-                <input type="text" name="brand" value={form.brand} onChange={handleChange} placeholder="Brand name" />
+                <input
+                  type="text"
+                  name="brand"
+                  value={form.brand}
+                  onChange={handleChange}
+                  placeholder="Brand name"
+                  list="brand-options"
+                />
+                <datalist id="brand-options">
+                  {brands.map((b) => (
+                    <option key={b._id} value={b.name} />
+                  ))}
+                </datalist>
+                <span className="form-field__hint">
+                  Pick an existing brand or type a new one. <Link to="/admin/brands">Manage brand logos</Link>
+                </span>
               </div>
               <div className="form-field">
                 <label>Category *</label>
@@ -194,11 +211,11 @@ function ProductForm() {
 
             <div className="form-row form-row--3">
               <div className="form-field">
-                <label>Selling Price (&#8377;) *</label>
+                <label>Selling Price (Rs.) *</label>
                 <input type="number" name="price" value={form.price} onChange={handleChange} required min="0" placeholder="349" />
               </div>
               <div className="form-field">
-                <label>Original Price (&#8377;)</label>
+                <label>Original Price (Rs.)</label>
                 <input type="number" name="originalPrice" value={form.originalPrice} onChange={handleChange} min="0" placeholder="449 (optional)" />
               </div>
               <div className="form-field">

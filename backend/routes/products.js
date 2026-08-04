@@ -1,15 +1,20 @@
 const express = require('express');
 const Product = require('../models/Product');
+const Brand = require('../models/Brand');
 const router = express.Router();
 
 // GET /api/products - List all products (with filters)
 router.get('/', async (req, res) => {
   try {
-    const { category, search, sort, active } = req.query;
+    const { category, brand, search, sort, active } = req.query;
     const filter = {};
 
     if (category && category !== 'All') {
       filter.category = category;
+    }
+
+    if (brand && brand !== 'All') {
+      filter.brand = brand;
     }
 
     if (search) {
@@ -61,6 +66,24 @@ router.get('/categories', async (req, res) => {
   try {
     const categories = await Product.distinct('category');
     res.json(['All', ...categories.sort()]);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// GET /api/products/brands - Get unique brands in use, with their logos
+router.get('/brands', async (req, res) => {
+  try {
+    const brandNames = await Product.distinct('brand');
+    const brandDocs = await Brand.find({ name: { $in: brandNames } });
+    const logoByName = new Map(brandDocs.map((b) => [b.name, b.logo]));
+
+    const brands = brandNames.sort().map((name) => ({
+      name,
+      logo: logoByName.get(name) || null,
+    }));
+
+    res.json([{ name: 'All', logo: null }, ...brands]);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

@@ -1,8 +1,13 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Lock, CreditCard, Truck, CheckCircle, ShieldCheck } from 'lucide-react';
 import { createOrder } from '../api';
+import { loadGoogleMaps } from '../utils/googleMaps';
 import './Checkout.css';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Nepali mobile numbers: 10 digits starting with 97/98, optional +977 prefix
+const PHONE_REGEX = /^(?:\+977[-\s]?)?9[78]\d{8}$/;
 
 function Checkout({ cart = [], onClearCart }) {
   const location = useLocation();
@@ -11,6 +16,8 @@ function Checkout({ cart = [], onClearCart }) {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderNumber, setOrderNumber] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState({});
+  const addressInputRef = useRef(null);
 
   // If coming from "Order Now" on product page
   const directProduct = location.state?.product;
@@ -40,9 +47,64 @@ function Checkout({ cart = [], onClearCart }) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  useEffect(() => {
+    if (step !== 1) return;
+    let autocomplete;
+    let listener;
+
+    loadGoogleMaps()
+      .then((google) => {
+        if (!addressInputRef.current) return;
+        autocomplete = new google.maps.places.Autocomplete(addressInputRef.current, {
+          fields: ['address_components', 'formatted_address'],
+        });
+        listener = autocomplete.addListener('place_changed', () => {
+          const place = autocomplete.getPlace();
+          if (!place.address_components) return;
+
+          const getComponent = (type) =>
+            place.address_components.find((c) => c.types.includes(type))?.long_name || '';
+
+          const streetNumber = getComponent('street_number');
+          const route = getComponent('route');
+          const locality = getComponent('locality') || getComponent('sublocality') || getComponent('administrative_area_level_3');
+          const state = getComponent('administrative_area_level_1');
+          const postalCode = getComponent('postal_code');
+
+          setForm((prev) => ({
+            ...prev,
+            address: [streetNumber, route].filter(Boolean).join(' ') || place.formatted_address || prev.address,
+            city: locality || prev.city,
+            state: state || prev.state,
+            pincode: postalCode || prev.pincode,
+          }));
+        });
+      })
+      .catch((err) => {
+        console.error('Google Maps failed to load:', err);
+      });
+
+    return () => {
+      if (listener) listener.remove();
+    };
+  }, [step]);
+
+  const validateContact = () => {
+    const newErrors = {};
+    if (!EMAIL_REGEX.test(form.email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+    if (!PHONE_REGEX.test(form.phone.replace(/\s/g, ''))) {
+      newErrors.phone = 'Please enter a valid Nepali phone number (e.g. 98XXXXXXXX)';
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (step === 1) {
+      if (!validateContact()) return;
       setStep(2);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -185,7 +247,9 @@ function Checkout({ cart = [], onClearCart }) {
                       onChange={handleChange}
                       required
                       placeholder="your@email.com"
+                      className={errors.email ? 'checkout__field--error' : ''}
                     />
+                    {errors.email && <span className="checkout__field-error">{errors.email}</span>}
                   </div>
                   <div className="checkout__field">
                     <label>Phone *</label>
@@ -195,20 +259,24 @@ function Checkout({ cart = [], onClearCart }) {
                       value={form.phone}
                       onChange={handleChange}
                       required
-                      placeholder="+91 98765 43210"
+                      placeholder="98XXXXXXXX"
+                      className={errors.phone ? 'checkout__field--error' : ''}
                     />
+                    {errors.phone && <span className="checkout__field-error">{errors.phone}</span>}
                   </div>
                 </div>
 
                 <div className="checkout__field">
                   <label>Address *</label>
                   <input
+                    ref={addressInputRef}
                     type="text"
                     name="address"
                     value={form.address}
                     onChange={handleChange}
                     required
-                    placeholder="Street address"
+                    placeholder="Start typing your address..."
+                    autoComplete="off"
                   />
                 </div>
 
@@ -225,25 +293,25 @@ function Checkout({ cart = [], onClearCart }) {
                     />
                   </div>
                   <div className="checkout__field">
-                    <label>State *</label>
+                    <label>Province *</label>
                     <input
                       type="text"
                       name="state"
                       value={form.state}
                       onChange={handleChange}
                       required
-                      placeholder="State"
+                      placeholder="Bagmati"
                     />
                   </div>
                   <div className="checkout__field">
-                    <label>Pincode *</label>
+                    <label>Postal Code *</label>
                     <input
                       type="text"
                       name="pincode"
                       value={form.pincode}
                       onChange={handleChange}
                       required
-                      placeholder="110001"
+                      placeholder="44600"
                     />
                   </div>
                 </div>
@@ -353,7 +421,7 @@ function Checkout({ cart = [], onClearCart }) {
 
                 {form.paymentMethod === 'cod' && (
                   <div className="checkout__cod-info">
-                    <p>Pay with cash when your order is delivered. A small fee of &#8377;30 may apply.</p>
+                    <p>Pay with cash when your order is delivered. A small fee of Rs. 30 may apply.</p>
                   </div>
                 )}
 
@@ -364,7 +432,7 @@ function Checkout({ cart = [], onClearCart }) {
 
                 <button type="submit" className="btn btn--primary btn--lg checkout__submit" disabled={submitting}>
                   <ShieldCheck size={18} />
-                  {submitting ? 'Placing Order...' : `Place Order — ₹${total}`}
+                  {submitting ? 'Placing Order...' : `Place Order — Rs. ${total}`}
                 </button>
               </div>
             )}
@@ -385,7 +453,7 @@ function Checkout({ cart = [], onClearCart }) {
                       <span>{item.weight} &times; {item.quantity || 1}</span>
                     </div>
                     <span className="checkout__summary-item-price">
-                      &#8377;{item.price * (item.quantity || 1)}
+                      Rs. {item.price * (item.quantity || 1)}
                     </span>
                   </div>
                 ))}
@@ -395,11 +463,11 @@ function Checkout({ cart = [], onClearCart }) {
 
               <div className="checkout__summary-row">
                 <span>Subtotal</span>
-                <span>&#8377;{subtotal}</span>
+                <span>Rs. {subtotal}</span>
               </div>
               <div className="checkout__summary-row">
                 <span>Shipping</span>
-                <span>{shipping === 0 ? 'Free' : `₹${shipping}`}</span>
+                <span>{shipping === 0 ? 'Free' : `Rs. ${shipping}`}</span>
               </div>
               {shipping === 0 && (
                 <div className="checkout__summary-free-shipping">
@@ -409,7 +477,7 @@ function Checkout({ cart = [], onClearCart }) {
               <div className="checkout__summary-divider" />
               <div className="checkout__summary-row checkout__summary-row--total">
                 <span>Total</span>
-                <span>&#8377;{total}</span>
+                <span>Rs. {total}</span>
               </div>
             </div>
           </div>

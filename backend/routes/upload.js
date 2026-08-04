@@ -17,10 +17,11 @@ router.post('/', upload.single('image'), async (req, res) => {
     }
 
     // Upload buffer to Cloudinary
+    const folder = req.query.folder === 'brands' ? 'madhuban/brands' : 'madhuban/products';
     const result = await new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         {
-          folder: 'madhuban/products',
+          folder,
           transformation: [
             { width: 800, height: 800, crop: 'limit', quality: 'auto', fetch_format: 'auto' },
           ],

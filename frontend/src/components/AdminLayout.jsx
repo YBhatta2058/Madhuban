@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, Package, ShoppingCart, ArrowLeft } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, ArrowLeft, Tag } from 'lucide-react';
 import './AdminLayout.css';
 
 function AdminLayout() {
@@ -22,6 +22,10 @@ function AdminLayout() {
           <NavLink to="/admin/products" className={({ isActive }) => `admin__nav-link ${isActive ? 'admin__nav-link--active' : ''}`}>
             <Package size={18} />
             Products
+          </NavLink>
+          <NavLink to="/admin/brands" className={({ isActive }) => `admin__nav-link ${isActive ? 'admin__nav-link--active' : ''}`}>
+            <Tag size={18} />
+            Brands
           </NavLink>
           <NavLink to="/admin/orders" className={({ isActive }) => `admin__nav-link ${isActive ? 'admin__nav-link--active' : ''}`}>
             <ShoppingCart size={18} />

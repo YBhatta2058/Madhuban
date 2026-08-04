@@ -3,6 +3,7 @@ const products = [
   {
     id: 1,
     name: 'Himalayan Green Tea',
+    brand: 'Madhuban',
     category: 'Organic Teas',
     price: 349,
     originalPrice: 449,
@@ -18,6 +19,7 @@ const products = [
   {
     id: 2,
     name: 'Tulsi Herbal Infusion',
+    brand: 'Madhuban',
     category: 'Organic Teas',
     price: 279,
     originalPrice: 349,
@@ -33,6 +35,7 @@ const products = [
   {
     id: 3,
     name: 'Chamomile Calm Blend',
+    brand: 'Madhuban',
     category: 'Organic Teas',
     price: 399,
     originalPrice: null,
@@ -48,6 +51,7 @@ const products = [
   {
     id: 4,
     name: 'Masala Chai Classic',
+    brand: 'Madhuban',
     category: 'Organic Teas',
     price: 299,
     originalPrice: 399,
@@ -65,6 +69,7 @@ const products = [
   {
     id: 5,
     name: 'Pure Himalayan Shilajit',
+    brand: 'Madhuban',
     category: 'Superfoods',
     price: 1299,
     originalPrice: 1599,
@@ -80,6 +85,7 @@ const products = [
   {
     id: 6,
     name: 'Shilajit Gold Capsules',
+    brand: 'Madhuban',
     category: 'Superfoods',
     price: 899,
     originalPrice: 1099,
@@ -95,6 +101,7 @@ const products = [
   {
     id: 7,
     name: 'Raw Organic Spirulina',
+    brand: 'Madhuban',
     category: 'Superfoods',
     price: 549,
     originalPrice: null,
@@ -112,6 +119,7 @@ const products = [
   {
     id: 8,
     name: 'Cold-Pressed Amla Juice',
+    brand: 'Madhuban',
     category: 'Natural Juices',
     price: 249,
     originalPrice: 329,
@@ -127,6 +135,7 @@ const products = [
   {
     id: 9,
     name: 'Aloe Vera Wellness Juice',
+    brand: 'Madhuban',
     category: 'Natural Juices',
     price: 199,
     originalPrice: null,
@@ -142,6 +151,7 @@ const products = [
   {
     id: 10,
     name: 'Karela-Jamun Juice',
+    brand: 'Madhuban',
     category: 'Natural Juices',
     price: 219,
     originalPrice: 279,
@@ -157,6 +167,7 @@ const products = [
   {
     id: 11,
     name: 'Wheatgrass Vitality Shot',
+    brand: 'Madhuban',
     category: 'Natural Juices',
     price: 349,
     originalPrice: null,
@@ -174,6 +185,7 @@ const products = [
   {
     id: 12,
     name: 'Organic Basil Seeds',
+    brand: 'Madhuban',
     category: 'Seeds & Grains',
     price: 179,
     originalPrice: 229,
@@ -189,6 +201,7 @@ const products = [
   {
     id: 13,
     name: 'Premium Chia Seeds',
+    brand: 'Madhuban',
     category: 'Seeds & Grains',
     price: 329,
     originalPrice: 399,
@@ -204,6 +217,7 @@ const products = [
   {
     id: 14,
     name: 'Raw Flax Seeds',
+    brand: 'Madhuban',
     category: 'Seeds & Grains',
     price: 149,
     originalPrice: null,
@@ -219,6 +233,7 @@ const products = [
   {
     id: 15,
     name: 'Pumpkin Seed Kernels',
+    brand: 'Madhuban',
     category: 'Seeds & Grains',
     price: 399,
     originalPrice: 499,
@@ -234,6 +249,7 @@ const products = [
   {
     id: 16,
     name: 'Organic Quinoa',
+    brand: 'Madhuban',
     category: 'Seeds & Grains',
     price: 449,
     originalPrice: 549,
@@ -251,6 +267,7 @@ const products = [
   {
     id: 17,
     name: 'Raw Forest Honey',
+    brand: 'Madhuban',
     category: 'Honey & Sweeteners',
     price: 499,
     originalPrice: 599,
@@ -266,6 +283,7 @@ const products = [
   {
     id: 18,
     name: 'Organic Jaggery Powder',
+    brand: 'Madhuban',
     category: 'Honey & Sweeteners',
     price: 179,
     originalPrice: null,
@@ -281,6 +299,7 @@ const products = [
   {
     id: 19,
     name: 'Stevia Leaf Powder',
+    brand: 'Madhuban',
     category: 'Honey & Sweeteners',
     price: 249,
     originalPrice: 299,
@@ -298,6 +317,7 @@ const products = [
   {
     id: 20,
     name: 'Cold-Pressed Coconut Oil',
+    brand: 'Madhuban',
     category: 'Oils & Wellness',
     price: 399,
     originalPrice: 499,
@@ -313,6 +333,7 @@ const products = [
   {
     id: 21,
     name: 'Organic Moringa Powder',
+    brand: 'Madhuban',
     category: 'Superfoods',
     price: 299,
     originalPrice: 379,
@@ -328,6 +349,7 @@ const products = [
   {
     id: 22,
     name: 'Ashwagandha Root Powder',
+    brand: 'Madhuban',
     category: 'Superfoods',
     price: 349,
     originalPrice: null,
@@ -343,6 +365,7 @@ const products = [
   {
     id: 23,
     name: 'Neem Wood Comb',
+    brand: 'Madhuban',
     category: 'Oils & Wellness',
     price: 199,
     originalPrice: null,
@@ -358,6 +381,7 @@ const products = [
   {
     id: 24,
     name: 'Pure Sesame Oil',
+    brand: 'Madhuban',
     category: 'Oils & Wellness',
     price: 349,
     originalPrice: 429,
@@ -380,6 +404,11 @@ export const categories = [
   'Seeds & Grains',
   'Honey & Sweeteners',
   'Oils & Wellness',
+];
+
+export const brands = [
+  { name: 'All', logo: null },
+  ...[...new Set(products.map((p) => p.brand))].map((name) => ({ name, logo: null })),
 ];
 
 export default products;

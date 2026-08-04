@@ -140,10 +140,10 @@ function ProductDetail({ onAddToCart }) {
             </div>
 
             <div className="product-detail__price-section">
-              <span className="product-detail__price">&#8377;{product.price}</span>
+              <span className="product-detail__price">Rs. {product.price}</span>
               {product.originalPrice && (
                 <>
-                  <span className="product-detail__original-price">&#8377;{product.originalPrice}</span>
+                  <span className="product-detail__original-price">Rs. {product.originalPrice}</span>
                   <span className="product-detail__savings">Save {discount}%</span>
                 </>
               )}
@@ -190,7 +190,7 @@ function ProductDetail({ onAddToCart }) {
 
               <button className="btn btn--primary btn--lg product-detail__add-btn" onClick={() => onAddToCart?.({ ...product, quantity })}>
                 <ShoppingBag size={18} />
-                Add to Cart — &#8377;{product.price * quantity}
+                Add to Cart — Rs. {product.price * quantity}
               </button>
             </div>
 
@@ -206,7 +206,7 @@ function ProductDetail({ onAddToCart }) {
               </div>
               <div className="product-detail__trust-item">
                 <Truck size={16} />
-                <span>Free shipping above &#8377;499</span>
+                <span>Free shipping above Rs. 499</span>
               </div>
               <div className="product-detail__trust-item">
                 <ShieldCheck size={16} />

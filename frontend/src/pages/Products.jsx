@@ -2,18 +2,21 @@ import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
-import { getProducts, getCategories } from '../api';
-import staticProducts, { categories as staticCategories } from '../data/products';
+import { getProducts, getCategories, getBrands } from '../api';
+import staticProducts, { categories as staticCategories, brands as staticBrands } from '../data/products';
 import './Products.css';
 
 function Products({ onAddToCart }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') || 'All';
+  const initialBrand = searchParams.get('brand') || 'All';
 
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState(staticCategories);
+  const [brands, setBrands] = useState(staticBrands);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [activeBrand, setActiveBrand] = useState(initialBrand);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [showFilters, setShowFilters] = useState(false);
@@ -24,16 +27,19 @@ function Products({ onAddToCart }) {
 
   const loadData = async () => {
     try {
-      const [productsData, categoriesData] = await Promise.all([
+      const [productsData, categoriesData, brandsData] = await Promise.all([
         getProducts(),
         getCategories(),
+        getBrands(),
       ]);
       setProducts(productsData);
       setCategories(categoriesData);
+      setBrands(brandsData);
     } catch {
       // Fallback to static data if API is unavailable
       setProducts(staticProducts);
       setCategories(staticCategories);
+      setBrands(staticBrands);
     } finally {
       setLoading(false);
     }
@@ -49,11 +55,25 @@ function Products({ onAddToCart }) {
     setSearchParams(searchParams);
   };
 
+  const handleBrandChange = (brand) => {
+    setActiveBrand(brand);
+    if (brand === 'All') {
+      searchParams.delete('brand');
+    } else {
+      searchParams.set('brand', brand);
+    }
+    setSearchParams(searchParams);
+  };
+
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
     if (activeCategory !== 'All') {
       result = result.filter((p) => p.category === activeCategory);
+    }
+
+    if (activeBrand !== 'All') {
+      result = result.filter((p) => p.brand === activeBrand);
     }
 
     if (searchQuery.trim()) {
@@ -84,7 +104,7 @@ function Products({ onAddToCart }) {
     }
 
     return result;
-  }, [products, activeCategory, searchQuery, sortBy]);
+  }, [products, activeCategory, activeBrand, searchQuery, sortBy]);
 
   return (
     <div className="products-page">
@@ -162,6 +182,28 @@ function Products({ onAddToCart }) {
               </button>
             ))}
           </div>
+
+          {brands.length > 2 && (
+            <div className="products-categories__list products-categories__list--brands">
+              {brands.map((brand) => (
+                <button
+                  key={brand.name}
+                  className={`products-categories__btn ${activeBrand === brand.name ? 'products-categories__btn--active' : ''}`}
+                  onClick={() => handleBrandChange(brand.name)}
+                >
+                  {brand.logo && (
+                    <img src={brand.logo} alt="" className="products-categories__brand-logo" />
+                  )}
+                  {brand.name}
+                  {brand.name !== 'All' && (
+                    <span className="products-categories__count">
+                      {products.filter((p) => p.brand === brand.name).length}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Results info */}
@@ -174,13 +216,19 @@ function Products({ onAddToCart }) {
                 {activeCategory !== 'All' && (
                   <> in <strong>{activeCategory}</strong></>
                 )}
+                {activeBrand !== 'All' && (
+                  <> by <strong>{activeBrand}</strong></>
+                )}
               </>
             )}
           </span>
-          {activeCategory !== 'All' && (
+          {(activeCategory !== 'All' || activeBrand !== 'All') && (
             <button
               className="products-info__clear"
-              onClick={() => handleCategoryChange('All')}
+              onClick={() => {
+                handleCategoryChange('All');
+                handleBrandChange('All');
+              }}
             >
               Clear filter
               <X size={14} />
@@ -205,6 +253,7 @@ function Products({ onAddToCart }) {
               onClick={() => {
                 setSearchQuery('');
                 handleCategoryChange('All');
+                handleBrandChange('All');
               }}
             >
               Clear all filters

@@ -60,7 +60,7 @@ function Dashboard() {
             <TrendingUp size={22} />
           </div>
           <div className="stat-card__info">
-            <span className="stat-card__value">&#8377;{stats.revenue.toLocaleString()}</span>
+            <span className="stat-card__value">Rs. {stats.revenue.toLocaleString()}</span>
             <span className="stat-card__label">Total Revenue</span>
           </div>
         </div>
@@ -100,7 +100,7 @@ function Dashboard() {
                   <tr key={order._id}>
                     <td className="admin-table__mono">{order.orderNumber}</td>
                     <td>{order.customer.firstName} {order.customer.lastName}</td>
-                    <td>&#8377;{order.total}</td>
+                    <td>Rs. {order.total}</td>
                     <td>
                       <span className={`status-badge status-badge--${order.status}`}>
                         {order.status}

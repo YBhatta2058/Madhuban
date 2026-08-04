@@ -98,7 +98,7 @@ function Home({ onAddToCart }) {
               </div>
               <div>
                 <strong>Free Delivery</strong>
-                <span>On orders above &#8377;499</span>
+                <span>On orders above Rs. 499</span>
               </div>
             </div>
             <div className="trust-bar__item">
@@ -226,7 +226,7 @@ function Home({ onAddToCart }) {
                 name: 'Suprit Gautam',
                 text: 'Their Shilajit is the real deal. After 3 weeks of use, my energy levels have noticeably improved. Premium quality at a fair price.',
                 rating: 5,
-                location: 'Kathmandu',
+                location: 'Kedarnath',
               },
               {
                 name: 'Bikit Dawadi',

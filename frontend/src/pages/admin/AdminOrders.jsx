@@ -88,7 +88,7 @@ function AdminOrders() {
                       <span className="admin-table__sub">{order.customer.email}</span>
                     </td>
                     <td>{order.items.length} items</td>
-                    <td><strong>&#8377;{order.total}</strong></td>
+                    <td><strong>Rs. {order.total}</strong></td>
                     <td>{order.paymentMethod.toUpperCase()}</td>
                     <td>
                       <select
@@ -134,7 +134,7 @@ function AdminOrders() {
                                 <div className="order-detail__item" key={i}>
                                   <span>{item.name}</span>
                                   <span>x{item.quantity}</span>
-                                  <span>&#8377;{item.price * item.quantity}</span>
+                                  <span>Rs. {item.price * item.quantity}</span>
                                 </div>
                               ))}
                             </div>
@@ -142,9 +142,9 @@ function AdminOrders() {
                           <div className="order-detail__section">
                             <h4>Payment</h4>
                             <p>
-                              Subtotal: &#8377;{order.subtotal}<br />
-                              Shipping: {order.shipping === 0 ? 'Free' : `₹${order.shipping}`}<br />
-                              <strong>Total: &#8377;{order.total}</strong>
+                              Subtotal: Rs. {order.subtotal}<br />
+                              Shipping: {order.shipping === 0 ? 'Free' : `Rs. ${order.shipping}`}<br />
+                              <strong>Total: Rs. {order.total}</strong>
                             </p>
                           </div>
                         </div>

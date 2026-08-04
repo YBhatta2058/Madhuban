@@ -53,7 +53,7 @@ function Cart({ cart, onUpdateQuantity, onRemove }) {
                     <Plus size={14} />
                   </button>
                 </div>
-                <span className="cart-item__price">&#8377;{item.price * item.quantity}</span>
+                <span className="cart-item__price">Rs. {item.price * item.quantity}</span>
                 <button className="cart-item__remove" onClick={() => onRemove(itemId)} aria-label="Remove item">
                   <Trash2 size={16} />
                 </button>
@@ -67,19 +67,19 @@ function Cart({ cart, onUpdateQuantity, onRemove }) {
               <h3>Order Summary</h3>
               <div className="cart-page__summary-row">
                 <span>Subtotal</span>
-                <span>&#8377;{subtotal}</span>
+                <span>Rs. {subtotal}</span>
               </div>
               <div className="cart-page__summary-row">
                 <span>Shipping</span>
-                <span>{shipping === 0 ? 'Free' : `₹${shipping}`}</span>
+                <span>{shipping === 0 ? 'Free' : `Rs. ${shipping}`}</span>
               </div>
               {shipping > 0 && (
-                <p className="cart-page__shipping-note">Free shipping on orders above &#8377;499</p>
+                <p className="cart-page__shipping-note">Free shipping on orders above Rs. 499</p>
               )}
               <div className="cart-page__summary-divider" />
               <div className="cart-page__summary-row cart-page__summary-row--total">
                 <span>Total</span>
-                <span>&#8377;{total}</span>
+                <span>Rs. {total}</span>
               </div>
               <Link to="/checkout" className="btn btn--primary btn--lg cart-page__checkout-btn">
                 Proceed to Checkout

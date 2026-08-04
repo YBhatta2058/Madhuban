@@ -110,9 +110,9 @@ function AdminProducts() {
                 </td>
                 <td>{product.category}</td>
                 <td>
-                  <span>&#8377;{product.price}</span>
+                  <span>Rs. {product.price}</span>
                   {product.originalPrice && (
-                    <span className="admin-table__sub"> / &#8377;{product.originalPrice}</span>
+                    <span className="admin-table__sub"> / Rs. {product.originalPrice}</span>
                   )}
                 </td>
                 <td>
